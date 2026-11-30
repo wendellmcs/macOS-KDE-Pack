@@ -14,13 +14,15 @@ permissions:
 jobs:
   conferir-e-gerar:
     runs-on: ubuntu-24.04
+    # Ubuntu 26.04 no container: o Breeze do 24.04 não tem todos os ícones usados nos substitutos
+    container: ubuntu:26.04
     steps:
       - uses: actions/checkout@v4
 
       - name: Dependências
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends shellcheck imagemagick librsvg2-bin python3-pil breeze-icon-theme
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates shellcheck imagemagick librsvg2-bin python3 python3-pil breeze-icon-theme
 
       - name: Sintaxe dos scripts
         run: |
