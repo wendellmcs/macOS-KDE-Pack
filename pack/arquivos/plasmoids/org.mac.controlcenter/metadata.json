@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.controlcenter",
+    "Name": "Central de Controle",
+    "Description": "Central de Controle no estilo macOS 27 (módulos de vidro soltos)",
+    "Icon": "mac-controlcenter-symbolic",
+    "Category": "System Information",
+    "License": "GPL-3.0-only",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Layout local; lógica baseada em Mkeays501/macos-controlcentre-kde (GPL-3.0)" }],
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

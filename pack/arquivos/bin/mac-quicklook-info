@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Visualização rápida (estilo macOS): devolve em JSON o arquivo a mostrar.
+  mac-quicklook-info sel          -> arquivo selecionado na janela ativa do Dolphin
+  mac-quicklook-info info <path>  -> dados de um arquivo (para navegar com as setas)
+"""
+import json, mimetypes, os, subprocess, sys, time, re
+from urllib.parse import unquote, urlparse
+
+TEXT_EXT = {".txt", ".md", ".json", ".xml", ".yml", ".yaml", ".ini", ".conf", ".cfg", ".log", ".csv", ".py", ".sh",
+            ".js", ".ts", ".qml", ".c", ".h", ".cpp", ".rs", ".go", ".java", ".html", ".css", ".toml", ".desktop", ".svgz"}
+
+def run(*a):
+    try:
+        return subprocess.run(a, capture_output=True, text=True, timeout=3).stdout
+    except Exception:
+        return ""
+
+def dolphin_selection():
+    for pid in run("pgrep", "-x", "dolphin").split():
+        svc = f"org.kde.dolphin-{pid}"
+        tree = run("gdbus", "introspect", "--session", "-d", svc, "-o", "/dolphin")
+        for win in sorted(set(re.findall(r"Dolphin_\d+", tree))):
+            obj = f"/dolphin/{win}"
+            act = run("gdbus", "call", "--session", "-d", svc, "-o", obj, "-m", "org.kde.dolphin.MainWindow.isActiveWindow")
+            if "true" not in act:
+                continue
+            old = subprocess.run(["wl-paste", "-n"], capture_output=True).stdout
+            run("gdbus", "call", "--session", "-d", svc, "-o", f"{obj}/actions/copy_location", "-m", "org.qtproject.Qt.QAction.trigger")
+            time.sleep(0.12)
+            path = run("wl-paste", "-n").strip()
+            # devolve a área de transferência como estava
+            if old:
+                subprocess.Popen(["wl-copy"], stdin=subprocess.PIPE).communicate(old)
+            if path.startswith("file://"):
+                path = unquote(urlparse(path).path)
+            return path.splitlines()[0] if path else ""
+    return ""
+
+def human(n):
+    for u in ["bytes", "KB", "MB", "GB", "TB"]:
+        if n < 1000 or u == "TB":
+            return (f"{n:.0f} {u}" if u == "bytes" else f"{n:.1f} {u}").replace(".", ",")
+        n /= 1000.0
+
+def info(path):
+    if not path or not os.path.exists(path):
+        return {"ok": False}
+    st = os.stat(path)
+    isdir = os.path.isdir(path)
+    mime = "inode/directory" if isdir else (run("xdg-mime", "query", "filetype", path).strip()
+                                            or mimetypes.guess_type(path)[0] or "application/octet-stream")
+    ext = os.path.splitext(path)[1].lower()
+    kind = "other"
+    if isdir: kind = "folder"
+    elif mime.startswith("image/"): kind = "image"
+    elif mime.startswith("video/"): kind = "video"
+    elif mime.startswith("audio/"): kind = "audio"
+    elif mime == "application/pdf": kind = "pdf"
+    elif mime.startswith("text/") or ext in TEXT_EXT or mime in ("application/json", "application/xml", "application/x-shellscript"):
+        kind = "text"
+    text = ""
+    if kind == "text":
+        try:
+            with open(path, "rb") as f:
+                text = f.read(120_000).decode("utf-8", "replace")
+        except Exception:
+            kind = "other"
+    app, desk = "", run("xdg-mime", "query", "default", mime).strip()
+    if desk:
+        for d in [os.path.expanduser("~/.local/share/applications"), "/var/lib/flatpak/exports/share/applications",
+                  os.path.expanduser("~/.local/share/flatpak/exports/share/applications"), "/usr/share/applications"]:
+            f = os.path.join(d, desk)
+            if os.path.exists(f):
+                names = dict(re.findall(r"^(Name(?:\[pt_BR\])?)=(.*)$", open(f, errors="replace").read(), re.M))
+                app = names.get("Name[pt_BR]") or names.get("Name", "")
+                break
+    if isdir:
+        try: size = f"{len(os.listdir(path))} itens"
+        except Exception: size = ""
+    else:
+        size = human(st.st_size)
+    # vizinhos (mesma pasta, ordem alfabética como o Dolphin por padrão) para as setas
+    parent = os.path.dirname(path)
+    try:
+        sib = sorted((e for e in os.listdir(parent) if not e.startswith(".")), key=lambda s: s.casefold())
+    except Exception:
+        sib = []
+    return {"ok": True, "path": path, "name": os.path.basename(path), "mime": mime, "kind": kind,
+            "icon": "folder" if isdir else mime.replace("/", "-"), "size": size,
+            "mtime": time.strftime("%d/%m/%Y, %H:%M", time.localtime(st.st_mtime)),
+            "app": app, "text": text, "dir": parent, "siblings": sib,
+            "index": sib.index(os.path.basename(path)) if os.path.basename(path) in sib else -1}
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "info":
+        print(json.dumps(info(sys.argv[2])))
+    else:
+        print(json.dumps(info(dolphin_selection())))

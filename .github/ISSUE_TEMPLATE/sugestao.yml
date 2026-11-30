@@ -1,0 +1,17 @@
+name: Sugestão
+description: Algo do macOS que ainda falta ou poderia ficar mais parecido
+labels: [sugestão]
+body:
+  - type: textarea
+    id: mac
+    attributes:
+      label: Como é no Mac
+      description: Descreva (ou mostre com uma captura) como funciona no macOS.
+    validations:
+      required: true
+  - type: textarea
+    id: aqui
+    attributes:
+      label: Como está aqui
+    validations:
+      required: true

@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.apps",
+    "Name": "Apps (macOS)",
+    "Description": "Janela de apps no estilo macOS 27: busca, categorias em cápsulas e grade alfabética",
+    "Icon": "mac-launchpad",
+    "Category": "Application Launchers",
+    "License": "GPL-3.0-only",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Layout local" }],
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

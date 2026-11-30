@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.quicklook",
+    "Name": "Visualização rápida",
+    "Description": "Pré-visualiza o arquivo selecionado no Dolphin (Ctrl+Espaço), como o Quick Look do macOS",
+    "Icon": "view-preview",
+    "Category": "Utilities",
+    "License": "GPL-3.0-only",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Layout local" }],
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

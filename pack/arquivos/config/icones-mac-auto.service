@@ -1,0 +1,12 @@
+[Unit]
+Description=Ícones estilo Mac para apps recém-instalados
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+# espera o instalador terminar de exportar .desktop + ícones
+ExecStartPre=/usr/bin/sleep 4
+ExecStart=%h/.local/share/mac-layout/icones-auto.py
+
+[Install]
+WantedBy=default.target

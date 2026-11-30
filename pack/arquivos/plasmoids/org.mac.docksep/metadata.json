@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.docksep",
+    "Name": "Separador do Dock",
+    "Description": "Linha vertical fina estilo macOS",
+    "Icon": "distribute-horizontal-x",
+    "Category": "Windows and Tasks",
+    "License": "GPL-3.0+",
+    "Version": "1.0",
+    "FormFactors": ["desktop"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.applemenu",
+    "Name": "Menu Apple",
+    "Description": "Menu da maçã do macOS: Sobre Este Mac, Ajustes, App Store, Itens Recentes, Forçar Encerrar, Repousar, Reiniciar, Desligar, Bloquear, Finalizar Sessão",
+    "Icon": "mac-apple-logo",
+    "Category": "Application Launchers",
+    "License": "GPL-3.0-only",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Layout local" }],
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

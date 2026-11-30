@@ -1,0 +1,7 @@
+[Unit]
+Description=Papel de parede dinâmico do Big Sur (quadro conforme a posição do sol)
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/mac-layout/papel-dinamico-mac.py

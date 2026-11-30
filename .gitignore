@@ -1,0 +1,56 @@
+# O repositório público leva SÓ o produto: o que quem instala precisa e o que o GitHub Actions usa para gerar o .run.
+# Por isso tudo fica de fora e só entra o que está liberado abaixo (lista do que pode entrar).
+# Ficam de fora: anotações e histórico de criação, configurações de ferramentas, material da Apple, prints, dist/.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CHANGELOG.md
+!/install.sh
+!/.github/
+!/pack/
+!/ferramentas/
+/ferramentas/*
+!/ferramentas/gerar-run.sh
+!/ferramentas/origem/
+/ferramentas/origem/*
+!/ferramentas/origem/run-cabecalho.sh
+!/ferramentas/origem/material-apple.txt
+!/ferramentas/origem/publico/
+
+# nunca, em nenhuma pasta
+__pycache__/
+*.pyc
+*.log
+*.estado
+.directory
+*.kate-swp
+*~
+
+# material da Apple dentro de pack/ (mesma lista de ferramentas/origem/material-apple.txt; a variante pública usa substitutos)
+/pack/extras-apple
+/pack/arquivos/icons/macOS-27-cursors
+/pack/arquivos/icons/hicolor/scalable/apps/mac-apple-logo.svg
+/pack/arquivos/icons/hicolor/scalable/apps/mac-spotlight.svg
+/pack/arquivos/icons/hicolor/scalable/apps/mac-controlcenter-sf.svg
+/pack/arquivos/icons/hicolor/scalable/apps/mac-launchpad.svg
+/pack/arquivos/icons/MacOS-Like-Dark/apps/scalable/file-manager.svg
+/pack/arquivos/icons/MacOS-Like-Dark/apps/scalable/microsoft-edge.svg
+/pack/arquivos/icons/MacOS-Like-Dark/apps/scalable/terminal.svg
+/pack/arquivos/icons/MacOS-Like-Dark/apps/scalable/preferences-system.svg
+/pack/arquivos/icons/MacOS-Like-Dark/apps/scalable/steam.svg
+/pack/arquivos/icons/MacOS-Like-Dark/apps/scalable/firefox.svg
+/pack/arquivos/icons/MacOS-Like-Dark/apps/scalable/visual-studio-code.svg
+/pack/arquivos/icons/MacOS-Like-Dark/apps/scalable/claude.svg
+/pack/arquivos/mac-layout/icons/mac-trash-real.png
+/pack/arquivos/mac-layout/icons/mac-trash-full-real.png
+/pack/arquivos/mac-layout/icons/ladrilho-mac.png
+/pack/arquivos/mac-layout/icons/ladrilho-mac-mascara.png
+/pack/arquivos/plasmoids/org.mac.apps/contents/icons/*.png
+/pack/arquivos/plasmoids/org.mac.spotlight/contents/icons/*.png
+/pack/arquivos/plasmoids/org.mac.controlcenter/contents/icons/*.png
+/pack/arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/splash/images/background.png
+/pack/arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/splash/images/logo.svg
+/pack/arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/previews/preview.png
+/pack/arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/previews/splash.png
+/pack/arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/previews/fullscreenpreview.jpg

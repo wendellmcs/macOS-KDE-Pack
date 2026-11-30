@@ -1,0 +1,109 @@
+diff -ru @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/components/MediaPlayer.qml ./components/MediaPlayer.qml
+--- @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/components/MediaPlayer.qml	2026-11-28 20:55:20.470037940 -0300
++++ ./components/MediaPlayer.qml	2026-11-28 20:57:45.843474477 -0300
+@@ -24,13 +24,13 @@
+         Text {
+             Layout.fillWidth: true
+             text: media.player?.track || i18n("No media playing")
+-            color: "#f4fcff"; font.pixelSize: 15 * root.scale; font.weight: Font.DemiBold
++            color: "#ffffff"; font.pixelSize: 15 * root.scale; font.weight: Font.DemiBold
+             elide: Text.ElideRight
+         }
+         Text {
+             Layout.fillWidth: true
+             text: media.player?.artist || i18n("Start a media player")
+-            color: "#cee8f2"; font.pixelSize: 12 * root.scale
++            color: "#a1a1a6"; font.pixelSize: 12 * root.scale
+             elide: Text.ElideRight
+         }
+         RowLayout {
+diff -ru @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/FullRepresentation.qml ./FullRepresentation.qml
+--- @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/FullRepresentation.qml	2026-11-28 20:55:20.469959777 -0300
++++ ./FullRepresentation.qml	2026-11-28 20:57:45.837175933 -0300
+@@ -20,8 +20,8 @@
+     Rectangle {
+         anchors.fill: parent
+         radius: 30 * root.scale
+-        color: root.enableTransparency ? "#4023354b" : "#152e45"
+-        border.color: "#35ccefff"
++        color: root.enableTransparency ? "#66161618" : "#1c1c1e"
++        border.color: "#30ffffff"
+     }
+     Components.SectionNetworks { id: sectionNetworks; anchors.fill: parent; z: 20 }
+     ScrollView {
+diff -ru @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/lib/Card.qml ./lib/Card.qml
+--- @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/lib/Card.qml	2026-11-28 20:55:20.470625643 -0300
++++ ./lib/Card.qml	2026-11-28 20:57:45.840402647 -0300
+@@ -7,13 +7,13 @@
+     property var margins: ({ top: 0, left: 0, right: 0, bottom: 0 })
+     default property alias content: dataContainer.data
+     radius: Math.min(28 * root.scale, height / 2)
+-    color: root.enableTransparency ? "#82354b64" : "#233e56"
++    color: root.enableTransparency ? "#24ffffff" : "#2c2c2e"
+     border.width: 1
+-    border.color: "#65d3f4ff"
++    border.color: "#2affffff"
+     gradient: Gradient {
+-        GradientStop { position: 0; color: root.enableTransparency ? "#a026a5ba" : "#39596d" }
+-        GradientStop { position: 0.48; color: root.enableTransparency ? "#850474a5" : "#24475f" }
+-        GradientStop { position: 1; color: root.enableTransparency ? "#9b07569b" : "#203b56" }
++        GradientStop { position: 0; color: root.enableTransparency ? "#2effffff" : "#3a3a3c" }
++        GradientStop { position: 0.48; color: root.enableTransparency ? "#1fffffff" : "#2c2c2e" }
++        GradientStop { position: 1; color: root.enableTransparency ? "#1affffff" : "#262628" }
+     }
+     Rectangle {
+         anchors.fill: parent
+diff -ru @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/lib/GlassButton.qml ./lib/GlassButton.qml
+--- @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/lib/GlassButton.qml	2026-11-28 20:55:20.470680149 -0300
++++ ./lib/GlassButton.qml	2026-11-28 20:57:45.846387755 -0300
+@@ -56,7 +56,7 @@
+             Text {
+                 width: parent.width
+                 text: control.text
+-                color: "#f5fcff"
++                color: "#ffffff"
+                 font.pixelSize: 15 * root.scale
+                 font.weight: Font.DemiBold
+                 elide: Text.ElideRight
+@@ -67,7 +67,7 @@
+                 width: parent.width
+                 visible: text.length > 0
+                 text: control.subtitle.replace(/\n/g, " · ")
+-                color: "#d3ebf6"
++                color: "#a1a1a6"
+                 font.pixelSize: 12 * root.scale
+                 elide: Text.ElideRight
+                 maximumLineCount: 1
+diff -ru @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/lib/LongButton.qml ./lib/LongButton.qml
+--- @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/lib/LongButton.qml	2026-11-28 20:55:20.470680149 -0300
++++ ./lib/LongButton.qml	2026-11-28 20:57:45.854406587 -0300
+@@ -13,7 +13,7 @@
+ 
+     Layout.fillWidth: true
+     Layout.preferredHeight: 53 * root.scale
+-    color: mouseArea.containsMouse ? "#39526878" : "transparent"
++    color: mouseArea.containsMouse ? "#22ffffff" : "transparent"
+     radius: 11 * root.scale
+ 
+     RowLayout {
+@@ -45,7 +45,7 @@
+                 id: subtitleLabel
+                 Layout.fillWidth: true
+                 font.pixelSize: 11 * root.scale
+-                color: "#bac4d5"
++                color: "#a1a1a6"
+                 elide: Text.ElideRight
+                 maximumLineCount: 1
+                 verticalAlignment: Text.AlignVCenter
+diff -ru @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/lib/Slider.qml ./lib/Slider.qml
+--- @HOME@/Downloads/temas-goldengate/cc/macos-controlcentre-kde/package/contents/ui/lib/Slider.qml	2026-11-28 20:55:20.470680149 -0300
++++ ./lib/Slider.qml	2026-11-28 20:57:45.851183289 -0300
+@@ -51,7 +51,7 @@
+                     width: slider.availableWidth
+                     height: 5 * root.scale
+                     radius: height / 2
+-                    color: "#45406784"
++                    color: "#33ffffff"
+                     Rectangle { width: slider.visualPosition * parent.width; height: parent.height; radius: parent.radius; color: "#f9feff" }
+                 }
+                 handle: Rectangle {

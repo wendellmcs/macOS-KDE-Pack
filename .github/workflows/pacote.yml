@@ -1,0 +1,69 @@
+# Confere os scripts e gera a variante pública do pacote a cada push/PR.
+# Numa tag vX.Y.Z, publica a release com o .run, o .sha256 e o install.sh.
+name: pacote
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir-e-gerar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependências
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends shellcheck imagemagick librsvg2-bin python3-pil breeze-icon-theme
+
+      - name: Sintaxe dos scripts
+        run: |
+          find pack ferramentas -name '*.sh' -print0 | xargs -0 -n1 bash -n
+          bash -n install.sh
+          find pack ferramentas -name '*.py' -print0 | xargs -0 python3 -c 'import ast,sys; [ast.parse(open(f,"rb").read(), f) for f in sys.argv[1:]]'
+
+      - name: shellcheck (só erros)
+        run: find pack ferramentas -name '*.sh' -print0 | xargs -0 shellcheck -S error install.sh
+
+      - name: Gerar a variante pública
+        run: ferramentas/gerar-run.sh --publico
+
+      - name: Nada da Apple no pacote
+        run: |
+          d=$(mktemp -d); bash dist/macOS-KDE-Pack-publico.run --extrair "$d" >/dev/null
+          ! find "$d" -path '*extras-apple*' -o -name 'macOS-27-cursors' | grep .
+          # e os substitutos livres estão lá: papel de parede (8 quadros) e tela de abertura
+          ls "$d"/macOS-KDE-Pack/papeis-de-parede/big-sur-dinamico/Big-Sur-0{0..7}.jpg >/dev/null
+          test -s "$d"/macOS-KDE-Pack/arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/splash/images/logo.svg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macOS-KDE-Pack-publico
+          path: dist/macOS-KDE-Pack-publico.run*
+
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: conferir-e-gerar
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: macOS-KDE-Pack-publico
+          path: dist
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed "s#wendellmcs/macOS-KDE-Pack#${GITHUB_REPOSITORY}#g" install.sh > dist/install.sh
+          gh release create "$GITHUB_REF_NAME" dist/macOS-KDE-Pack-publico.run dist/macOS-KDE-Pack-publico.run.sha256 dist/install.sh \
+            --title "$GITHUB_REF_NAME" \
+            --notes "SHA-256: \`$(cut -d' ' -f1 dist/macOS-KDE-Pack-publico.run.sha256)\` — mudanças em CHANGELOG.md."

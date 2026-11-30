@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.docktrash",
+    "Name": "Lixeira do Dock",
+    "Description": "Lixeira estilo macOS (vazia/cheia)",
+    "Icon": "user-trash",
+    "Category": "Windows and Tasks",
+    "License": "GPL-3.0+",
+    "Version": "1.0",
+    "FormFactors": ["desktop", "panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

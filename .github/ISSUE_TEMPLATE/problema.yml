@@ -1,0 +1,26 @@
+name: Algo não funcionou
+description: Um erro na instalação ou algo que ficou diferente do esperado
+labels: [problema]
+body:
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema e versão do Plasma
+      description: "Ex.: Bazzite 44, Plasma 6.8.3, Wayland (veja em Configurações → Sobre este sistema)"
+    validations:
+      required: true
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu
+      description: O que você fez, o que esperava e o que apareceu. Uma captura de tela ajuda (sem dados pessoais).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (se houver)
+      description: |
+        Conteúdo de ~/.local/share/mac-layout/shell-lockscreen.log e ~/.local/share/mac-layout/widgets.log,
+        e a saída de: journalctl --user --since -10min | grep -i plasmashell
+      render: text

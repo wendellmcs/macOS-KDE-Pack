@@ -1,0 +1,8 @@
+[Dolphin]
+SortFoldersFirst=false
+Version=4
+ViewMode=1
+VisibleRoles=Details_text,Details_modificationtime,Details_size,Details_type
+
+[Settings]
+HiddenFilesShown=false

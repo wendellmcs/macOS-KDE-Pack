@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Description": "Seletor de apps no estilo macOS 27 (faixa de vidro com ícones grandes)",
+        "Icon": "preferences-system-windows-switcher-big-icons",
+        "Id": "mac_switcher",
+        "License": "GPL",
+        "Name": "macOS"
+    }
+}

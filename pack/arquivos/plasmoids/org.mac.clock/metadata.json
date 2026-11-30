@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.clock",
+    "Name": "Relógio (macOS)",
+    "Description": "Data e hora como na barra de menus do macOS; clique abre a Central de Notificações",
+    "Icon": "preferences-system-time",
+    "Category": "Date and Time",
+    "License": "GPL-3.0-only",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Layout local" }],
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

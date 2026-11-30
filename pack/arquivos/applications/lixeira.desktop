@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Lixeira
+Exec=dolphin trash:/
+Icon=@HOME@/.local/share/mac-layout/icons/mac-trash.svg
+NoDisplay=true

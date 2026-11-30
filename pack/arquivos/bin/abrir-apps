@@ -1,0 +1,6 @@
+#!/bin/bash
+# Abre a grade de aplicativos (Application Dashboard) do dock, como o "Apps" do macOS
+id=$(dbus-send --session --print-reply --dest=org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+  string:'for (const p of panels()) for (const w of p.widgets("org.mac.apps")) print(w.id)' | grep -oE '[0-9]+"$' | tr -d '"' | head -1)
+[ -n "$id" ] && dbus-send --session --print-reply --dest=org.kde.kglobalaccel /component/plasmashell \
+  org.kde.kglobalaccel.Component.invokeShortcut string:"activate widget $id" string:"default" >/dev/null

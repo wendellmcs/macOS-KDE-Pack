@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.forcequit",
+    "Name": "Forçar Encerrar Aplicativos",
+    "Description": "Janela Forçar Encerrar do macOS (Alt+Meta+Esc)",
+    "Icon": "process-stop",
+    "Category": "System Information",
+    "License": "GPL-3.0-only",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Layout local" }],
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

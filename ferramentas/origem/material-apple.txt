@@ -1,0 +1,31 @@
+# Material da Apple (ou tirado de ícones/imagens do Mac) que existe em pack/ só para uso pessoal.
+# Fica FORA do git (.gitignore) e FORA da variante pública: `ferramentas/gerar-run.sh --publico` apaga estes caminhos
+# e põe no lugar os substitutos de ferramentas/origem/publico/ (gerar-substitutos.py).
+# Um caminho por linha, relativo a pack/. Aceita * no nome do arquivo.
+extras-apple
+arquivos/icons/macOS-27-cursors
+arquivos/icons/hicolor/scalable/apps/mac-apple-logo.svg
+arquivos/icons/hicolor/scalable/apps/mac-spotlight.svg
+arquivos/icons/hicolor/scalable/apps/mac-controlcenter-sf.svg
+arquivos/icons/hicolor/scalable/apps/mac-launchpad.svg
+arquivos/icons/MacOS-Like-Dark/apps/scalable/file-manager.svg
+arquivos/icons/MacOS-Like-Dark/apps/scalable/microsoft-edge.svg
+arquivos/icons/MacOS-Like-Dark/apps/scalable/terminal.svg
+arquivos/icons/MacOS-Like-Dark/apps/scalable/preferences-system.svg
+arquivos/icons/MacOS-Like-Dark/apps/scalable/steam.svg
+arquivos/icons/MacOS-Like-Dark/apps/scalable/firefox.svg
+arquivos/icons/MacOS-Like-Dark/apps/scalable/visual-studio-code.svg
+arquivos/icons/MacOS-Like-Dark/apps/scalable/claude.svg
+arquivos/mac-layout/icons/mac-trash-real.png
+arquivos/mac-layout/icons/mac-trash-full-real.png
+arquivos/mac-layout/icons/ladrilho-mac.png
+arquivos/mac-layout/icons/ladrilho-mac-mascara.png
+arquivos/plasmoids/org.mac.apps/contents/icons/*.png
+arquivos/plasmoids/org.mac.spotlight/contents/icons/*.png
+arquivos/plasmoids/org.mac.controlcenter/contents/icons/*.png
+# tela de abertura e prévias do WhiteSur: maçã e fundo no estilo do papel de parede da Apple
+arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/splash/images/background.png
+arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/splash/images/logo.svg
+arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/previews/preview.png
+arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/previews/splash.png
+arquivos/look-and-feel/com.github.vinceliuice.WhiteSurLiquid-dark/contents/previews/fullscreenpreview.jpg

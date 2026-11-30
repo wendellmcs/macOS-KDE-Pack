@@ -1,0 +1,10 @@
+Papel de parede "Big Sur" (versão pública do macOS-KDE-Pack)
+
+Foto: "Rocky coastline at Big Sur, CA", de Thomas Marban (2014)
+Licença: CC0 1.0 — domínio público (https://creativecommons.org/publicdomain/zero/1.0/)
+Fonte: https://commons.wikimedia.org/wiki/File:Rocky_coastline_at_Big_Sur,_CA_(Unsplash).jpg
+       (originalmente publicada no Unsplash: https://unsplash.com/photos/JSv9uK-9ZUg)
+
+Alterações deste projeto: cores convertidas para sRGB, metadados da câmera removidos, reduzida para 3840 px
+e 8 variações de luz (do amanhecer à noite) geradas por ferramentas/origem/publico/gerar-papel-livre.py.
+Não é o papel de parede da Apple; nenhuma imagem da Apple é usada.

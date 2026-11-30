@@ -1,0 +1,11 @@
+[Unit]
+Description=Confere a posição do sol a cada 10 minutos (papel de parede dinâmico do Big Sur)
+
+[Timer]
+# conta a partir de quando o timer liga (no login ou no --ligar); depois, a cada 10 min
+OnActiveSec=40s
+OnUnitActiveSec=10min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

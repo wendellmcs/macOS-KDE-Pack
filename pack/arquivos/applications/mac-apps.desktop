@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Apps
+Comment=Todos os aplicativos
+Exec=@HOME@/.local/bin/abrir-apps
+Icon=mac-launchpad
+StartupNotify=false
+NoDisplay=true

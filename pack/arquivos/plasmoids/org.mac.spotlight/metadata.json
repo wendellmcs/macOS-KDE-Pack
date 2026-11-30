@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.mac.spotlight",
+    "Name": "Spotlight",
+    "Description": "Busca no estilo macOS 27 (usa os mesmos módulos de busca do KRunner)",
+    "Icon": "mac-spotlight",
+    "Category": "Utilities",
+    "License": "GPL-3.0-only",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Layout local" }],
+    "FormFactors": ["panel"]
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

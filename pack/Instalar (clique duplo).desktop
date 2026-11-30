@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar visual macOS
+Comment=Instala o macOS-KDE-Pack (faz backup antes)
+Icon=system-software-install
+Exec=sh -c 'cd "$(dirname "$1")" && konsole --hold -e ./instalar.sh' sh %k
+Terminal=false
